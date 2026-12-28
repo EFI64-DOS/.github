@@ -27,4 +27,4 @@ After [booting the disk image](https://github.com/EFI64-DOS/system#run), select 
 
 Open issues and pull requests in the repository that owns the component. For boot problems, include the firmware mode, boot medium, and the last message you saw. For changes spanning repositories, link the related pull requests and list the revisions that work together.
 
-Original EFI64-DOS code is licensed under [GPL-2.0-only](https://github.com/EFI64-DOS/system/blob/main/LICENSE). See the [third-party notices](https://github.com/EFI64-DOS/system/blob/main/THIRD_PARTY.md) for dependency licenses.
+Original EFI64-DOS code is licensed under [GPL-2.0-only OR GPL-3.0-or-later](https://github.com/EFI64-DOS/system/blob/main/LICENSE). Original SDK code uses the [MIT License](https://github.com/EFI64-DOS/system/blob/main/LICENSE.MIT). See the [third-party notices](https://github.com/EFI64-DOS/system/blob/main/THIRD_PARTY.md) for dependency licenses.
