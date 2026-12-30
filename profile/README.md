@@ -1,8 +1,43 @@
 # EFI64-DOS
 
-EFI64-DOS is an experimental x86-64 operating system that brings native 64-bit programs, DOS software, and Java applications together at a DOS-style command prompt. It boots through UEFI or legacy BIOS.
+EFI64-DOS is an experimental x86-64 operating system for BIOS and UEFI machines. It boots from EFS, starts services with runit and gives each user a GNU Bash shell. Run `gui` to open the optional desktop with Explorer, windowed terminals, Preferences and Task Manager.
 
-**[Build and run EFI64-DOS](https://github.com/EFI64-DOS/system#clone-the-workspace)** · [Write a native C program](https://github.com/EFI64-DOS/system/blob/main/NATIVE_C.md) · [Browse the repositories](https://github.com/orgs/EFI64-DOS/repositories)
+Native EDOS applications run in user mode with separate address spaces. The system also includes an emulator for DOS programs and an optional JamVM runtime for Java. Hardware support and application compatibility are still evolving. Start with a disposable virtual disk.
+
+## Try the latest installer in QEMU
+
+[Download EFI64DOS-Installer.iso](https://github.com/EFI64-DOS/system/releases/latest/download/EFI64DOS-Installer.iso) · [Release notes](https://github.com/EFI64-DOS/system/releases/latest)
+
+Install QEMU with `qemu-system-x86_64` and `qemu-img`. In a POSIX shell, run this from the directory containing the downloaded ISO. It creates a **new 1 GiB virtual disk** and starts the BIOS installer with four virtual CPUs, 3 GiB of RAM and user-mode networking. The command stops if `efi64dos-vm` already exists.
+
+```sh
+test -f EFI64DOS-Installer.iso &&
+mkdir efi64dos-vm &&
+qemu-img create -f raw efi64dos-vm/disk.img 1G &&
+qemu-system-x86_64 -cpu max -smp 4 -m 3072 -device virtio-rng-pci \
+  -netdev user,id=n0 -device e1000,netdev=n0,romfile= \
+  -drive file=efi64dos-vm/disk.img,format=raw,if=ide \
+  -boot d -cdrom EFI64DOS-Installer.iso
+```
+
+1. Choose **Install EFI64-DOS** for text Setup or **Graphical Setup (experimental)** for Express or Custom installation.
+2. Select the new 1 GiB disk. In text Setup, press **W** to partition the blank disk. **This erases the selected disk.**
+3. The base system installs offline. For downloads, use text or Custom Setup. Selecting **Cargo** also selects **Git** and **rustc**. DHCP starts automatically.
+4. Enter your name, login, hostname and password. Check the disk and partition plan before confirming both warnings.
+
+### Boot the installed system
+
+After Setup reports success, close QEMU. From the same directory, run this command for subsequent boots. It reuses the disk and leaves the ISO detached.
+
+```sh
+qemu-system-x86_64 -cpu max -smp 4 -m 3072 -device virtio-rng-pci \
+  -netdev user,id=n0 -device e1000,netdev=n0,romfile= \
+  -drive file=efi64dos-vm/disk.img,format=raw,if=ide
+```
+
+Sign in with the account you created. Try `uname -a`, `nproc`, `ls -l /` and `ps`. If you installed the desktop, run `gui` and press **Ctrl+T** to open a terminal. Run `sudo /usr/bin/SETUP.EXE` to add components or check for updates.
+
+[Installation guide](https://github.com/EFI64-DOS/system#install-efi64-dos) · [Write a native C program](https://github.com/EFI64-DOS/system/blob/main/NATIVE_C.md) · [Browse the repositories](https://github.com/orgs/EFI64-DOS/repositories)
 
 ## Screenshots
 
@@ -18,31 +53,23 @@ These QEMU captures show development builds and the 0.1.0 installer and Rust too
 | **Express and Custom Setup** | **Selecting Git, rustc and Cargo** |
 | [![Express and Custom Setup](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/setup-type.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/setup-type.png) | [![Selecting Git, rustc and Cargo](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/components.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/components.png) |
 
-## Try it in QEMU
+## Build from source
 
-Clone the [EFI64-DOS workspace](https://github.com/EFI64-DOS/efi64-dos) with all its component repositories.
+Clone the [umbrella repository](https://github.com/EFI64-DOS/efi64-dos) to check out the components at matching revisions.
 
 ```sh
 git clone --recurse-submodules https://github.com/EFI64-DOS/efi64-dos.git
 cd efi64-dos
 ```
 
-Follow the [build instructions](https://github.com/EFI64-DOS/system#build) from the workspace root. The current toolchain runs on Apple Silicon macOS.
-
-After [booting the disk image](https://github.com/EFI64-DOS/system#run), select **EFI64-DOS prompt**. Try these commands with the bundled examples enabled.
-
-| Command | What to expect |
-| --- | --- |
-| `ver` | Display the OS version. |
-| `dir` | List files on the current drive. |
-| `hello.exe` | Read keyboard input. Press lowercase `z` to return to the shell. |
-| `sketch.exe` | Draw on the framebuffer with **I**, **J**, **K**, and **L**. Press **Q** to quit. |
+The [build guide](https://github.com/EFI64-DOS/system#build) covers the Apple Silicon macOS toolchain. The prebuilt ISO works independently of that toolchain.
 
 ## Explore the code
 
-- **Boot and storage** — The [UEFI loader](https://github.com/EFI64-DOS/boot) and [BIOS loader](https://github.com/EFI64-DOS/legacy) use a [shared boot interface](https://github.com/EFI64-DOS/shared). The [image tools](https://github.com/EFI64-DOS/qemu) build FAT disk images and bootable CDs.
-- **Kernel and runtimes** — The [kernel](https://github.com/EFI64-DOS/kernel) provides the shell, console, filesystems, and native executable loader. [emu2](https://github.com/EFI64-DOS/emu2) runs DOS programs, and [JamVM](https://github.com/EFI64-DOS/jamvm) and GNU Classpath provide the Java runtime.
-- **Native development** — The [SDK](https://github.com/EFI64-DOS/system#install-the-userland-sdk) lets you build applications in a separate repository using [musl libc](https://github.com/EFI64-DOS/musl-libc) and [ncurses](https://github.com/EFI64-DOS/ncurses). Start with the [examples](https://github.com/EFI64-DOS/test) or explore the [DoomGeneric](https://github.com/EFI64-DOS/doom) and [QuakeGeneric](https://github.com/EFI64-DOS/quake) adapters. Game data is not included. [Newlib](https://github.com/EFI64-DOS/newlib) is deprecated for applications and remains a kernel build dependency.
+- [Kernel](https://github.com/EFI64-DOS/kernel), [drivers](https://github.com/EFI64-DOS/drivers) and [EFS](https://github.com/EFI64-DOS/efs) provide scheduling, memory management, device access and storage.
+- [Setup](https://github.com/EFI64-DOS/installer) installs the system and downloads optional components from the [package catalog](https://github.com/EFI64-DOS/system/blob/main/packages.json).
+- [GNU tools](https://github.com/EFI64-DOS/gnu), [the desktop](https://github.com/EFI64-DOS/gui), [EMU2](https://github.com/EFI64-DOS/emu2) and [JamVM](https://github.com/EFI64-DOS/jamvm) provide the shell, graphical applications, DOS compatibility and Java runtime.
+- The [SDK](https://github.com/EFI64-DOS/system#install-the-userland-sdk) uses [musl](https://github.com/EFI64-DOS/musl-libc). [TinyCC](https://github.com/EFI64-DOS/tinycc) comes with the base installation. Setup can add GCC, G++, GNU binutils, [Git](https://github.com/EFI64-DOS/git), [rustc and Cargo](https://github.com/EFI64-DOS/rust).
 
 ## Contributing
 
