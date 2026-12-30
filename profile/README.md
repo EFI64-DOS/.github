@@ -6,7 +6,14 @@ EFI64-DOS is an experimental x86-64 operating system that brings native 64-bit p
 
 ## Try it in QEMU
 
-Start with the [workspace guide](https://github.com/EFI64-DOS/system#clone-the-workspace). The build uses sibling repositories, and the guide includes a shell loop to clone them all. The current toolchain runs on Apple Silicon macOS.
+Clone the [EFI64-DOS workspace](https://github.com/EFI64-DOS/efi64-dos) with all its component repositories.
+
+```sh
+git clone --recurse-submodules https://github.com/EFI64-DOS/efi64-dos.git
+cd efi64-dos
+```
+
+Follow the [build instructions](https://github.com/EFI64-DOS/system#build) from the workspace root. The current toolchain runs on Apple Silicon macOS.
 
 After [booting the disk image](https://github.com/EFI64-DOS/system#run), select **EFI64-DOS prompt**. Try these commands with the bundled examples enabled.
 
