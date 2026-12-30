@@ -4,6 +4,20 @@ EFI64-DOS is an experimental x86-64 operating system that brings native 64-bit p
 
 **[Build and run EFI64-DOS](https://github.com/EFI64-DOS/system#clone-the-workspace)** · [Write a native C program](https://github.com/EFI64-DOS/system/blob/main/NATIVE_C.md) · [Browse the repositories](https://github.com/orgs/EFI64-DOS/repositories)
 
+## Screenshots
+
+These QEMU captures show development builds and the 0.1.0 installer and Rust toolchain. Select an image to enlarge it.
+
+| Task Manager | Explorer and terminals |
+| :---: | :---: |
+| [![Task Manager listing open windows](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/desktop-apps.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/desktop-apps.png) | [![Explorer and a terminal running ps](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/explorer-processes.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/explorer-processes.png) |
+| **Display and clock preferences** | **Cargo compiling and running Hello, world!** |
+| [![Display and clock preferences](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/preferences.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/preferences.png) | [![Cargo compiling and running Hello, world!](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/cargo.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/cargo.png) |
+| **SDL3 color demo** | **GLFW orbit demo** |
+| [![SDL3 color demo](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/sdl3.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/sdl3.png) | [![GLFW orbit demo](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/glfw.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/glfw.png) |
+| **Express and Custom Setup** | **Selecting Git, rustc and Cargo** |
+| [![Express and Custom Setup](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/setup-type.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/setup-type.png) | [![Selecting Git, rustc and Cargo](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/components.png)](https://raw.githubusercontent.com/EFI64-DOS/system/b3ae956c4ca71b1029a1bf2209c593f40871d082/docs/screenshots/components.png) |
+
 ## Try it in QEMU
 
 Clone the [EFI64-DOS workspace](https://github.com/EFI64-DOS/efi64-dos) with all its component repositories.
