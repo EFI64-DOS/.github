@@ -35,7 +35,9 @@ qemu-system-x86_64 -cpu max -smp 4 -m 3072 -device virtio-rng-pci \
   -drive file=efi64dos-vm/disk.img,format=raw,if=ide
 ```
 
-Sign in with the account you created. Try `uname -a`, `nproc`, `ls -l /` and `ps`. If you installed the desktop, run `gui` and press **Ctrl+T** to open a terminal. Run `sudo /usr/bin/SETUP.EXE` to add components or check for updates.
+At the boot menu, press **Enter** on **EFI64-DOS prompt**. Sign in with the account you created. Try `uname -a`, `nproc`, `ls -l /` and `ps`.
+
+If you installed the desktop, run `gui` and press **Ctrl+T** to open a terminal. Choose **Start → Exit to shell** to return to Bash. From the console, run `sudo /usr/bin/SETUP.EXE` to add components or check for updates.
 
 [Installation guide](https://github.com/EFI64-DOS/system#install-efi64-dos) · [Write a native C program](https://github.com/EFI64-DOS/system/blob/main/NATIVE_C.md) · [Browse the repositories](https://github.com/orgs/EFI64-DOS/repositories)
 
