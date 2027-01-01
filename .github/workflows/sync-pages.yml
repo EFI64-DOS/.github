@@ -1,0 +1,23 @@
+name: Sync Organization Profile README to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths: ['profile/README.md']
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: EFI64-DOS/efi64-dos.github.io
+          token: ${{ secrets.PAGES_SYNC_TOKEN }}
+          path: pages
+      - run: |
+          cp profile/README.md pages/README.md
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add README.md
+          git diff --cached --quiet || (git commit -m "Sync README from EFI64-DOS/.github" && git push)
