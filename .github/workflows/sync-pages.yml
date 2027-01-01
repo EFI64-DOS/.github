@@ -2,7 +2,9 @@ name: Sync Organization Profile README to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['profile/README.md']
+    paths:
+      - 'profile/README.md'
+  workflow_dispatch:
 
 jobs:
   sync:
