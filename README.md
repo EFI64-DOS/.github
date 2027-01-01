@@ -1,4 +1,5 @@
 # EFI64-DOS organization profile
+[![Sync Organization Profile README to GitHub Pages](https://github.com/EFI64-DOS/.github/actions/workflows/sync-pages.yml/badge.svg)](https://github.com/EFI64-DOS/.github/actions/workflows/sync-pages.yml)
 
 [profile/README.md](profile/README.md) contains the public overview for [EFI64-DOS](https://github.com/EFI64-DOS). Edit that file to update the organization profile.
 
